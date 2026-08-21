@@ -417,7 +417,7 @@ export default function App() {
                       {/* Top alignment lines */}
                       <div className="flex justify-between items-start text-[9px] text-gray-500">
                         <span>CH: 01_AVATAR</span>
-                        <span>{videoStatus === 'loaded' ? 'MP4_PLAYBACK' : '60 FPS'}</span>
+                        <span>60 FPS</span>
                       </div>
 
                       {/* Highly polished audio-wave style radar graphic */}
@@ -442,10 +442,10 @@ export default function App() {
 
                       {/* Bottom alignment details */}
                       <div className="flex justify-between items-end text-[8px] text-gray-600">
-                        <span>REC STATUS: {videoStatus === 'loaded' ? 'PLAYING' : 'ARMED'}</span>
+                        <span>REC STATUS: ARMED</span>
                         <span className="flex items-center">
-                          <span className={`w-1.5 h-1.5 rounded-full mr-1 ${videoStatus === 'loaded' ? 'bg-emerald-500' : 'bg-amber-500 animate-pulse'}`} />
-                          {videoStatus === 'loaded' ? 'ACTIVE LOOP' : 'CLICK TO UPLOAD'}
+                          <span className="w-1.5 h-1.5 rounded-full mr-1 bg-amber-500 animate-pulse" />
+                          CLICK TO UPLOAD
                         </span>
                       </div>
                     </div>
@@ -535,7 +535,7 @@ export default function App() {
                 <div className="absolute inset-0 rounded-3xl bg-linear-gradient(to_bottom_right,white/5,transparent_60%) pointer-events-none" />
 
                 {/* Grid backdrop */}
-                <div className="absolute inset-0 bg-radial-gradient(ellipse_60%_60%_at_50%_40%,rgba(0,114,255,0.06),transparent) pointer-events-none" strokeWidth="2.5" />
+                <div className="absolute inset-0 bg-radial-gradient(ellipse_60%_60%_at_50%_40%,rgba(0,114,255,0.06),transparent) pointer-events-none" />
 
                 <div className="relative space-y-4">
                   {/* Status header */}

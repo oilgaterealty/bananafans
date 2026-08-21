@@ -1,20 +1,49 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# BananaFans
 
-# Run and deploy your AI Studio app
+BananaFans is the Oilgate AI marketing page served by a Vite frontend and a
+small Express runtime. The Express runtime owns the shared visitor counter.
 
-This contains everything you need to run your app locally.
+## Local development
 
-View your app in AI Studio: https://ai.studio/apps/0e059f49-8f94-4ab7-9d76-828f214f9f4d
+Requirements: Node.js 20.19.x and npm.
 
-## Run Locally
+```powershell
+npm ci
+npm run dev
+```
 
-**Prerequisites:**  Node.js
+No application secret is required. The legacy AI Studio `GEMINI_API_KEY`
+instruction was removed because the current source does not call Gemini.
 
+Validation:
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```powershell
+npm run check
+npm audit --audit-level=high
+docker build -t bananafans:local .
+docker compose -f compose.coolify.yaml config
+```
+
+## Runtime contract
+
+- Port: `3000`
+- Liveness: `GET /live`
+- Health: `GET /healthz`
+- Compatibility readiness: `GET /ready`
+- Counter read: `GET /api/visit-count`
+- Counter increment: `POST /api/visit`
+- Persistent path: `/app/data/visitor-count.json`
+- Required volume: mount durable storage at `/app/data`
+- Replica count: exactly `1` while using the file-backed counter
+- Runtime user: the non-root `node` user
+
+`POST /api/visit?reset=oilgate-private-count` retains the pre-migration reset
+behavior. The query value is a legacy compatibility control, not a reusable
+provider credential. The old unauthenticated `/api/dev-upload` route is
+development-only because Netlify never exposed it in production.
+
+The two Netlify functions and `netlify.toml` remain only as rollback material
+until the Coolify production cutover and rollback window are complete.
+
+See [docs/coolify-deployment.md](docs/coolify-deployment.md) for exact staging,
+volume, DNS, TLS, acceptance, backup, and rollback steps.

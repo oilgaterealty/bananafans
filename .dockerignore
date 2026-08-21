@@ -1,0 +1,12 @@
+.git
+.github
+.idea
+.vscode
+node_modules
+dist
+server-dist
+data
+*.log
+.env
+.env.*
+docs/audits
