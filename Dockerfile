@@ -19,12 +19,13 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
 COPY --from=build --chown=node:node /app/dist ./dist
 COPY --from=build --chown=node:node /app/server-dist/server.cjs ./server-dist/server.cjs
+COPY --chmod=755 docker-entrypoint.sh /usr/local/bin/bananafans-entrypoint.sh
 RUN mkdir -p /app/data && chown node:node /app/data
 
-USER node
 EXPOSE 3000
 VOLUME ["/app/data"]
 HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --retries=3 \
   CMD ["node", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
 
-CMD ["node", "server-dist/server.cjs"]
+USER root
+ENTRYPOINT ["/usr/local/bin/bananafans-entrypoint.sh"]
