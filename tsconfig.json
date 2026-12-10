@@ -18,5 +18,5 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "include": ["server.ts", "src", "netlify/functions", "tests"]
+  "include": ["server.ts", "src", "tests"]
 }

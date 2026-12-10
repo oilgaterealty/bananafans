@@ -1,7 +1,24 @@
 # BananaFans
 
-BananaFans is the Oilgate AI marketing page served by a Vite frontend and a
-small Express runtime. The Express runtime owns the shared visitor counter.
+BananaFans is the Oilgate AI marketing page. Production runs as a Cloudflare
+Worker with static assets from `dist/`. The Worker serves the same-origin API
+and stores the visitor count in Cloudflare KV.
+
+## Production contract
+
+- Static page and `/admin` SPA fallback: Cloudflare Workers Static Assets.
+- Read-only counter: `GET /api/visit-count` returns `{ "count": number }`.
+- Counter increment: `POST /api/visit` returns the new count.
+- Legacy reset behavior: `POST /api/visit?reset=oilgate-private-count` resets
+  to `-1` and returns `{ "count": -1, "reset": true }`.
+- KV binding: `VISITOR_COUNTER`, key `count`; seed the existing live value
+  before cutover.
+- `/api/dev-upload` is not exposed in production.
+- Health: `/live`, `/ready`, and `/healthz`.
+
+The KV counter preserves its value, but KV is eventually consistent and allows
+at most one write per second to the same key. Concurrent increments can be
+delayed or lost; see the cutover runbook for the known constraint.
 
 ## Local development
 
@@ -12,38 +29,10 @@ npm ci
 npm run dev
 ```
 
-No application secret is required. The legacy AI Studio `GEMINI_API_KEY`
-instruction was removed because the current source does not call Gemini.
+`npm run dev` starts the existing Express implementation for local development
+and regression checks. `npm run worker:dev` starts the Worker locally with
+Wrangler. No application secret is required.
 
-Validation:
-
-```powershell
-npm run check
-npm audit --audit-level=high
-docker build -t bananafans:local .
-docker compose -f compose.coolify.yaml config
-```
-
-## Runtime contract
-
-- Port: `3000`
-- Liveness: `GET /live`
-- Health: `GET /healthz`
-- Compatibility readiness: `GET /ready`
-- Counter read: `GET /api/visit-count`
-- Counter increment: `POST /api/visit`
-- Persistent path: `/app/data/visitor-count.json`
-- Required volume: mount durable storage at `/app/data`
-- Replica count: exactly `1` while using the file-backed counter
-- Runtime user: the non-root `node` user
-
-`POST /api/visit?reset=oilgate-private-count` retains the pre-migration reset
-behavior. The query value is a legacy compatibility control, not a reusable
-provider credential. The old unauthenticated `/api/dev-upload` route is
-development-only because Netlify never exposed it in production.
-
-The two Netlify functions and `netlify.toml` remain only as rollback material
-until the Coolify production cutover and rollback window are complete.
-
-See [docs/coolify-deployment.md](docs/coolify-deployment.md) for exact staging,
-volume, DNS, TLS, acceptance, backup, and rollback steps.
+Run `npm run check` for typecheck, existing Express tests, and the local build.
+See [docs/cloudflare-worker.md](docs/cloudflare-worker.md) for the production
+build, counter seed, deployment, custom-domain route, and verification steps.
