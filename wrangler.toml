@@ -1,4 +1,5 @@
 name = "bananafans"
+account_id = "4c883fbcb3e3d13215ee4bd3c777e91e"
 main = "src/worker.ts"
 compatibility_date = "2026-12-09"
 workers_dev = true
