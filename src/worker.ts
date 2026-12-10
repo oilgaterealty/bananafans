@@ -24,7 +24,7 @@ const SECURITY_HEADERS: Readonly<Record<string, string>> = {
     "font-src 'self' https://fonts.gstatic.com data:",
     "form-action 'self'",
     "frame-ancestors 'none'",
-    "img-src 'self' data:",
+    "img-src 'self' data: https://oilgateai.com",
     "media-src 'self'",
     "object-src 'none'",
     "script-src 'self'",
