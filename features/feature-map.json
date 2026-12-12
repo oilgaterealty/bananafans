@@ -1,0 +1,113 @@
+{
+  "tabs": [
+    {
+      "path": "/",
+      "features": [
+        {
+          "id": "landing",
+          "feature": "Interactive landing page",
+          "test": null,
+          "gap": "No browser test for the landing page, counter interaction, or sound toggle."
+        }
+      ]
+    },
+    {
+      "path": "intake",
+      "features": [
+        {
+          "id": "intake-form",
+          "feature": "Intake form and submission",
+          "test": null,
+          "gap": "No offline test for form validation, draft state, or submission outcomes."
+        }
+      ]
+    },
+    {
+      "path": "admin",
+      "features": [
+        {
+          "id": "admin-counter",
+          "feature": "Admin counter screen",
+          "test": null,
+          "gap": "No browser test for rendering and refreshing the count."
+        }
+      ]
+    },
+    {
+      "path": "node-server",
+      "features": [
+        {
+          "id": "health",
+          "feature": "Node liveness and readiness",
+          "test": "tests/server.test.ts::exposes deterministic liveness and readiness with security headers"
+        },
+        {
+          "id": "counter",
+          "feature": "Node visitor counter and reset",
+          "test": "tests/server.test.ts::preserves Netlify counter and reset behavior on file-backed storage"
+        },
+        {
+          "id": "upload-guard",
+          "feature": "Production upload is disabled",
+          "test": "tests/server.test.ts::keeps the development upload endpoint unavailable in production"
+        },
+        {
+          "id": "static-assets",
+          "feature": "Node static assets and SPA fallback",
+          "test": "tests/server.test.ts::serves immutable assets and SPA fallback with explicit cache rules"
+        }
+      ]
+    },
+    {
+      "path": "worker",
+      "features": [
+        {
+          "id": "counter-read",
+          "feature": "Worker read-only count",
+          "test": "tests/worker.test.ts::read-only visitor count preserves the seeded value"
+        },
+        {
+          "id": "counter-write",
+          "feature": "Worker increment and reset",
+          "test": "tests/worker.test.ts::visitor increment and legacy reset preserve the Netlify response shape"
+        },
+        {
+          "id": "assets",
+          "feature": "Worker asset fallback and security headers",
+          "test": "tests/worker.test.ts::non-API paths use Workers Static Assets and keep security headers"
+        }
+      ]
+    },
+    {
+      "path": "counter-store",
+      "features": [
+        {
+          "id": "persistence",
+          "feature": "Counter initialization and persistence",
+          "test": "tests/counter-store.test.ts::initializes at the Netlify-compatible baseline and persists increments"
+        },
+        {
+          "id": "concurrency",
+          "feature": "Concurrent counter increments",
+          "test": "tests/counter-store.test.ts::serializes concurrent increments without losing updates"
+        },
+        {
+          "id": "durable-reset",
+          "feature": "Durable reset",
+          "test": "tests/counter-store.test.ts::reset restores the legacy baseline durably"
+        },
+        {
+          "id": "corrupt-state",
+          "feature": "Corrupt storage fails closed",
+          "test": "tests/counter-store.test.ts::fails closed when an existing counter file is corrupt"
+        },
+        {
+          "id": "external-change",
+          "feature": "External changes affect readiness",
+          "test": "tests/counter-store.test.ts::readiness detects external counter changes"
+        }
+      ]
+    }
+  ],
+  "gapsAllowed": 3
+}

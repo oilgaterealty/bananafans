@@ -6,12 +6,13 @@
   "scripts": {
     "dev": "tsx server.ts",
     "worker:dev": "wrangler dev",
-    "worker:deploy": "wrangler deploy",
+    "worker:deploy": "npm run check:rules && npm run build && wrangler deploy",
     "build": "vite build && esbuild server.ts --bundle --platform=node --target=node20 --format=cjs --packages=external --sourcemap --outfile=server-dist/server.cjs",
     "preview": "vite preview",
     "clean": "node -e \"for(const p of ['dist','server-dist'])require('node:fs').rmSync(p,{recursive:true,force:true})\"",
     "lint": "npm run typecheck",
     "typecheck": "tsc --noEmit",
+    "check:rules": "node scripts/checks/verify.mjs && node --test scripts/checks/gates.test.mjs",
     "test": "node --import tsx --test tests/counter-store.test.ts tests/server.test.ts tests/worker.test.ts",
     "check": "npm run typecheck && npm test && npm run build",
     "start": "node server-dist/server.cjs"
