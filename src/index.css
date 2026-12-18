@@ -14,6 +14,24 @@
   --color-oilgate-border: #131b2e;
 }
 
+:root {
+  --og-fb-btn-border: rgba(128, 128, 128, 0.35);
+  --og-fb-btn-bg: rgba(15, 23, 42, 0.72);
+  --og-fb-fg: #f8fafc;
+  --og-fb-btn-bg-light: rgba(255, 255, 255, 0.86);
+  --og-fb-fg-light: #0f172a;
+  --og-fb-btn-border-light: rgba(15, 23, 42, 0.22);
+  --og-fb-backdrop: rgba(2, 6, 23, 0.55);
+  --og-fb-card-border: rgba(148, 163, 184, 0.28);
+  --og-fb-card-bg: #0f172a;
+  --og-fb-card-shadow: rgba(0, 0, 0, 0.38);
+  --og-fb-card-bg-light: #ffffff;
+  --og-fb-card-border-light: rgba(15, 23, 42, 0.15);
+  --og-fb-input-border: rgba(148, 163, 184, 0.35);
+  --og-fb-accent: #0ea5e9;
+  --og-fb-accent-fg: #ffffff;
+}
+
 /* Animations & Special Utilities */
 @layer utilities {
   .glow-blue {
